@@ -4,6 +4,7 @@ import br.com.curso.tarefas.dominio.Responsavel;
 import br.com.curso.tarefas.dominio.Tarefa;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import br.com.curso.tarefas.dominio.GestorTarefas;
 
 public class AplicacaoGestorTarefas {
 
@@ -137,6 +138,7 @@ public class AplicacaoGestorTarefas {
         System.out.println("- " + tarefaValidarAplicacao.obterTitulo());
         System.out.println(tarefaRevisarRequisitos.obterSituacao());
 
+        //System.out.println("Tarefas pendentes: " + gestor.contarPendentes);
         System.out.println();
         System.out.println("=== RESUMO FINAL ===");
         System.out.println(
