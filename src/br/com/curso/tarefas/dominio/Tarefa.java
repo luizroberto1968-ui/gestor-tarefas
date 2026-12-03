@@ -70,6 +70,9 @@ public boolean iniciar() {
     emAndamento = true;
     return true;
 }
+public boolean estaPendente() {
+    return !concluida;
+}
 public boolean registrarHoraTrabalhada() {
     if (!emAndamento || concluida) {
         return false;

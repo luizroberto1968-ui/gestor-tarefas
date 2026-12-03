@@ -1,10 +1,13 @@
 package br.com.curso.tarefas;
 
-import br.com.curso.tarefas.dominio.Responsavel;
-import br.com.curso.tarefas.dominio.Tarefa;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
 import br.com.curso.tarefas.dominio.GestorTarefas;
+import br.com.curso.tarefas.dominio.Responsavel;
+import br.com.curso.tarefas.dominio.Tarefa;
+import br.com.curso.tarefas.dominio.TarefaComum;
+import br.com.curso.tarefas.dominio.TarefaUrgente;
 
 public class AplicacaoGestorTarefas {
 
@@ -62,6 +65,12 @@ public class AplicacaoGestorTarefas {
                 responsavel);
 
         tarefaImplementarTela.iniciar();
+
+        GestorTarefas gestor = new GestorTarefas();
+
+        gestor.adicionarTarefa(tarefaRevisarRequisitos);
+        gestor.adicionarTarefa(tarefaImplementarTela);
+        gestor.adicionarTarefa(tarefaValidarAplicacao);
 
         while (!tarefaImplementarTela.estaConcluida()) {
             tarefaImplementarTela.registrarHoraTrabalhada();
@@ -137,8 +146,9 @@ public class AplicacaoGestorTarefas {
         System.out.println("- " + tarefaImplementarTela.obterTitulo());
         System.out.println("- " + tarefaValidarAplicacao.obterTitulo());
         System.out.println(tarefaRevisarRequisitos.obterSituacao());
+        System.out.println("Quantidade de tarefas: " + gestor.obterQuantidadeTarefas());
 
-        //System.out.println("Tarefas pendentes: " + gestor.contarPendentes);
+        // System.out.println("Tarefas pendentes: " + gestor.contarPendentes);
         System.out.println();
         System.out.println("=== RESUMO FINAL ===");
         System.out.println(
@@ -161,6 +171,11 @@ public class AplicacaoGestorTarefas {
                         + tarefaValidarAplicacao.obterTitulo()
                         + " - "
                         + tarefaValidarAplicacao.obterSituacao());
+
+        System.out.println(
+                "Tarefas pendentes: " + gestor.contarPendentes());
+        gestor.iniciarTarefasPendentes();
+        gestor.exibirResumo();
 
     }
 }

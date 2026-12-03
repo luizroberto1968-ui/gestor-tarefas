@@ -7,8 +7,25 @@ public class GestorTarefas {
     private List<Tarefa> tarefas = new ArrayList<>();
 
     // ADICIONE ESTE MÉTODO
-    public void adicionar(Tarefa tarefa) {
+    public void adicionarTarefa(Tarefa tarefa) {
         tarefas.add(tarefa);
+    }
+
+    public void exibirResumo() {
+        for (Tarefa tarefa : tarefas) {
+            System.out.println(
+                    tarefa.obterCodigo()
+                            + " - "
+                            + tarefa.obterTitulo()
+                            + " - "
+                            + tarefa.obterSituacao());
+        }
+    }
+
+    // for (Tarefa tarefa : tarefas)
+
+    public int obterQuantidadeTarefas() {
+        return tarefas.size();
     }
 
     public int contarPendentes() {
@@ -21,6 +38,16 @@ public class GestorTarefas {
         }
 
         return quantidade;
+    }
+
+    public Tarefa buscarPorCodigo(String codigo) {
+        for (Tarefa tarefa : tarefas) {
+            if (tarefa.possuiCodigo(codigo)) {
+                return tarefa;
+            }
+        }
+
+        return null;
     }
 
     // exibirTarefasDoResponsavel()
