@@ -14,6 +14,11 @@ Descrição: Gestor de tarefas em Java para praticar Git.
 - Busca de tarefa por código
 
 - 
+
+## Próximos passos
+
+- Contar tarefas por situação
+- Listar tarefas por responsável
 ## Autoria
 
 Projeto didático mantido por LUIZ ROBERTO.
